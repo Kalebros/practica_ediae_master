@@ -1,5 +1,7 @@
 package ediae.practica.demohibernate.controllers;
 
+import ediae.practica.demohibernate.services.ClienteModel;
+
 public class ClienteDTO {
     private Long id;
     private String nombre;
@@ -33,6 +35,14 @@ public class ClienteDTO {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public static ClienteDTO fromModel(ClienteModel clienteModel) {
+        return new ClienteDTO(
+            clienteModel.getId(),
+            clienteModel.getNombre(),
+            clienteModel.getEmail()
+        );
     }
 
 }
